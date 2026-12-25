@@ -1,6 +1,11 @@
 import { AgentNetwork, validateNetwork } from "./runtime/kernel.js";
 const SECRETS = /sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|AIza[0-9A-Za-z_-]{35}|-----BEGIN [A-Z ]*PRIVATE KEY-----/;
 export class App {
+  static EXAMPLE = {
+    metadata: { description: "Answers visitor questions about this site.", sample_queries: ["What can you do?"] },
+    llm_config: { model_name: "openai/gpt-oss-120b" },
+    tools: [{ name: "front_desk", function: { description: "Answers visitor questions." }, instructions: "Answer the visitor briefly. Say when you do not know." }],
+  };
   static report = { checked: false, findings: [] };
   static check(text) {
     const f = [];
@@ -25,6 +30,7 @@ export class App {
       if (!c.llm_config?.model_name) add("warning", "No default llm_config.model_name.");
     } catch (e) { add("error", "Could not read this as a network JSON file: " + e.message); }
     App.report = { checked: true, findings: f };
+    if (f.some((x) => x.level === "error")) App.report.example = App.EXAMPLE;
     App.render();
     return App.report;
   }
@@ -93,5 +99,10 @@ export class App {
 if (typeof document !== "undefined") {
   document.querySelector("#check").onclick = () => App.check(document.querySelector("#input").value);
   document.querySelector("#load").onclick = App.load;
+  document.querySelector("#example").onclick = () => {
+    const text = JSON.stringify(App.EXAMPLE, null, 2);
+    document.querySelector("#input").value = text;
+    App.check(text);
+  };
   document.querySelector("#scan").onclick = () => App.checkSite(document.querySelector("#site").value.trim());
 }
