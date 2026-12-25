@@ -10,6 +10,16 @@ export class App {
       const c = JSON.parse(text);
       for (const e of validateNetwork(new AgentNetwork(c, "checked")).errors) add("error", e);
       if (!c.tools?.length) add("error", "No agents found in \"tools\".");
+      const agents = Array.isArray(c.tools) ? c.tools : [];
+      const seen = new Set();
+      for (const a of agents) {
+        if (!a?.name) add("error", "Every agent needs a name.");
+        else if (seen.has(a.name)) add("error", `Two agents are named "${a.name}".`);
+        seen.add(a?.name);
+        if (!String(a?.instructions || "").trim() && !a?.class && !a?.toolbox) add("error", `Agent "${a?.name}" has no instructions, class or toolbox.`);
+      }
+      if (agents.length && !agents.some((a) => String(a?.instructions || "").trim())) add("error", "No agent has instructions, so nothing can run.");
+      if (agents[0]?.instructions && !agents[0].function?.description) add("warning", "Give the front agent a function.description.");
       if (!c.metadata?.description) add("warning", "Add metadata.description so visitors and agents know the purpose.");
       if (!c.metadata?.sample_queries?.length) add("warning", "Add metadata.sample_queries.");
       if (!c.llm_config?.model_name) add("warning", "No default llm_config.model_name.");
