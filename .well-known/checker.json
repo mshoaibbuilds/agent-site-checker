@@ -1,0 +1,18 @@
+{
+  "protocol": "checker-link/v1",
+  "exports": [
+    {
+      "network": "checker",
+      "front_man": "checker_guide",
+      "aliases": [
+        "checker",
+        "checker_guide"
+      ],
+      "url": "checker"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

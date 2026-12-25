@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Site Checker</title><link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script><script type="module" src="site.js"></script></head><body><main>
+<h1>Agent Site Checker</h1><p>Check an agentic website or its network file. No key needed. These are early checks, not the official contest test.</p>
+<p><label>Website address <input id="site" type="url" placeholder="https://name.github.io/project/"></label><button id="scan">Check whole site</button></p>
+<label>Network file address <input id="url" type="url" placeholder="https://example.com/name.network.json"></label><button id="load">Fetch and check</button>
+<p><label>Or paste the JSON <textarea id="input" rows="10"></textarea></label><button id="check">Check</button></p>
+<ul id="report" aria-live="polite"></ul>
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask Agent Site Checker</h2>
+  <p>It explains your results and how to fix them.</p>
+  <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+</main></body></html>

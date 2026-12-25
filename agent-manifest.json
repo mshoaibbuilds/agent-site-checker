@@ -1,0 +1,76 @@
+{
+  "brand": "Agent Site Checker Assistant",
+  "networks": [
+    {
+      "name": "checker",
+      "front_man": "checker_guide",
+      "hocon": "./checker.network.json",
+      "description": "Explains problems in your agent network file.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Explain the problems in my report",
+        "What does this agent network do?",
+        "Clear my report"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "checker-agent-mcp/v1",
+    "network": "checker",
+    "front_man": "checker_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#2563eb"
+  },
+  "linking": {
+    "protocol": "checker-link/v1",
+    "exports": [
+      {
+        "network": "checker",
+        "front_man": "checker_guide",
+        "aliases": [
+          "checker",
+          "checker_guide"
+        ],
+        "url": "checker"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_report",
+      "check_network",
+      "clear_report"
+    ]
+  }
+}

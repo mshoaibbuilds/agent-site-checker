@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "checker"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}
